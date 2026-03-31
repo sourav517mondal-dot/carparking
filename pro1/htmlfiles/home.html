@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Parking Dashboard</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>🚗 Car Parking</h2>
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="mybooking.html">My Booking</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+    <!-- Welcome -->
+    <h2>Welcome, <span id="userName"></span></h2>
+
+    <!-- Two Containers -->
+    <div class="main-box">
+
+        <!-- Available Parking -->
+        <div class="main-box">
+
+    <!-- Available Parking -->
+    <div class="box available">
+        <h3>🚗 Available Parking</h3>
+
+        <div class="info">
+            <div class="item">
+                <p>Total Slots</p>
+                <h2>50</h2>
+            </div>
+
+            <div class="item">
+                <p>Occupied</p>
+                <h2 id="occupied">20</h2>
+            </div>
+
+            <div class="item">
+                <p>Available</p>
+                <h2 id="available">30</h2>
+            </div>
+        </div>
+
+        <button onclick="bookSlot()">Book Slot</button>
+    </div>
+
+    <!-- My Booking -->
+    <div class="box booking">
+        <h3> My Booking</h3>
+
+        <div class="info">
+            <div class="item full">
+                <p>Car Number</p>
+                <h2 id="carNumber">MH12AB1234</h2>
+            </div>
+
+            <div class="item">
+                <p>In Time</p>
+                <h2 id="inTime">--</h2>
+            </div>
+
+            <div class="item">
+                <p>Out Time</p>
+                <h2 id="outTime">--</h2>
+            </div>
+        </div>
+
+        <button onclick="setInTime()">Start</button>
+        <button onclick="setOutTime()">End</button>
+    </div>
+
+
+        
+
+
+
+</div>
+
+<script>
+
+// Show username
+document.getElementById("userName").innerText = localStorage.getItem("username");
+
+// Booking logic
+function bookSlot() {
+    alert("✅ Parking Slot Booked!");
+}
+
+// Set In Time
+function setInTime() {
+    let time = new Date().toLocaleString();
+    document.getElementById("inTime").innerText = time;
+}
+
+// Set Out Time
+function setOutTime() {
+    let time = new Date().toLocaleString();
+    document.getElementById("outTime").innerText = time;
+}
+
+</script>
+
+</body>
+</html>
